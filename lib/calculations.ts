@@ -38,8 +38,7 @@ export function calculateRecord(record: CalculableRecord): CalculationResult {
     utilityDivisor > 0 ? dailyGoodsBase / utilityDivisor : 0;
 
   const subscriptionsBase = safeAmount(record.subscriptions);
-  const subscriptionsShareAmount =
-    utilityDivisor > 0 ? subscriptionsBase / utilityDivisor : 0;
+  const subscriptionsShareAmount = subscriptionsBase;
 
   const waterMonthlyBase = safeAmount(record.water);
   const waterDivisor = divisorFromShare(record.waterShare);

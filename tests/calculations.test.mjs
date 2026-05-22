@@ -37,9 +37,9 @@ test("calculateRecord totals monthly cost shares", () => {
   assert.equal(result.utilitySubtotal, 17000);
   assert.equal(result.utilityShareAmount, 8500);
   assert.equal(result.dailyGoodsShareAmount, 2000);
-  assert.equal(result.subscriptionsShareAmount, 1000);
+  assert.equal(result.subscriptionsShareAmount, 2000);
   assert.equal(result.waterShareAmount, 4000);
   assert.equal(result.eneFarmShareAmount, 1500);
   assert.equal(result.fixedAssetShareAmount, 10000 / 3);
-  assert.equal(result.total, 20333.333333333332);
+  assert.equal(result.total, 21333.333333333332);
 });

@@ -267,7 +267,7 @@ function buildCalculationText({
     "",
     `- 電気・ガス・ネット: (${formatCurrency(input.electricity ?? 0)} + ${formatCurrency(input.internet ?? 0)}) / ${utilityDivisor} = ${formatCurrency(calculation.utilityShareAmount)}`,
     `- 日用品: ${formatCurrency(input.dailyGoods ?? 0)} / ${utilityDivisor} = ${formatCurrency(calculation.dailyGoodsShareAmount)}`,
-    `- サブスク: ${formatCurrency(input.subscriptions ?? 0)} / ${utilityDivisor} = ${formatCurrency(calculation.subscriptionsShareAmount)}`,
+    `- サブスク: ${formatCurrency(input.subscriptions ?? 0)} = ${formatCurrency(calculation.subscriptionsShareAmount)}`,
     `- 水道: ${waterFormula} = ${formatCurrency(calculation.waterShareAmount)}`,
     `- エネファーム: ${formatCurrency(calculation.eneFarmMonthlyBase)} / ${eneFarmDivisor} = ${formatCurrency(calculation.eneFarmShareAmount)}`,
     `- 固定資産税: ${formatCurrency(input.fixedAssetAnnual ?? 0)} / 12か月 / ${fixedAssetDivisor} = ${formatCurrency(calculation.fixedAssetShareAmount)}`,

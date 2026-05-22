@@ -194,7 +194,7 @@ export function MonthlyList({
                     />
                     <FormulaLine
                       label="サブスク"
-                      formula={`${formatCurrency(record.subscriptions ?? 0)} / ${utilityDivisor}`}
+                      formula={formatCurrency(record.subscriptions ?? 0)}
                       amount={calculation.subscriptionsShareAmount}
                     />
                     <FormulaLine

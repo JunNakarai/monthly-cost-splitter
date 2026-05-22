@@ -51,5 +51,5 @@ test("recordsToCsv includes rounded calculation columns", () => {
     csv,
     /utilityShareAmount,dailyGoodsShareAmount,subscriptionsShareAmount,waterShareAmount/,
   );
-  assert.match(csv, /8500,2000,1000,4000,1500,3333,20333/);
+  assert.match(csv, /8500,2000,2000,4000,1500,3333,21333/);
 });
