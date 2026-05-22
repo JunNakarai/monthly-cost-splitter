@@ -33,6 +33,14 @@ export function calculateRecord(record: CalculableRecord): CalculationResult {
   const utilityShareAmount =
     utilityDivisor > 0 ? utilitySubtotal / utilityDivisor : 0;
 
+  const dailyGoodsBase = safeAmount(record.dailyGoods);
+  const dailyGoodsShareAmount =
+    utilityDivisor > 0 ? dailyGoodsBase / utilityDivisor : 0;
+
+  const subscriptionsBase = safeAmount(record.subscriptions);
+  const subscriptionsShareAmount =
+    utilityDivisor > 0 ? subscriptionsBase / utilityDivisor : 0;
+
   const waterMonthlyBase = safeAmount(record.water);
   const waterDivisor = divisorFromShare(record.waterShare);
   const waterShareAmount =
@@ -51,6 +59,8 @@ export function calculateRecord(record: CalculableRecord): CalculationResult {
   return {
     utilitySubtotal,
     utilityShareAmount,
+    dailyGoodsShareAmount,
+    subscriptionsShareAmount,
     waterMonthlyBase,
     waterShareAmount,
     eneFarmMonthlyBase,
@@ -59,6 +69,8 @@ export function calculateRecord(record: CalculableRecord): CalculationResult {
     fixedAssetShareAmount,
     total:
       utilityShareAmount +
+      dailyGoodsShareAmount +
+      subscriptionsShareAmount +
       waterShareAmount +
       eneFarmShareAmount +
       fixedAssetShareAmount,

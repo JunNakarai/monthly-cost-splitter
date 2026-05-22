@@ -2,7 +2,7 @@
 
 ## 目的
 
-毎月の電気・ガス・ネット、水道、エネファーム、固定資産税から、月別の負担額を計算して保存する個人用Webアプリ。
+毎月の電気・ガス・ネット、日用品、サブスク、水道、エネファーム、固定資産税から、月別の負担額を計算して保存する個人用Webアプリ。
 
 優先すること:
 
@@ -77,6 +77,18 @@ service cloud.firestore {
 - 入力欄は「電気・ガス代」と「ネット代」
 - 以前のガス代入力は電気・ガス代へ統合
 - 計算式は `(電気・ガス代 + ネット代) / 負担人数`
+
+### 日用品
+
+- 月別入力
+- 計算式は `日用品 / 負担人数`
+- 負担人数は電気・ガス・ネットと同じ基本負担割合を使う
+
+### サブスク
+
+- 月別入力
+- 計算式は `サブスク / 負担人数`
+- 負担人数は電気・ガス・ネットと同じ基本負担割合を使う
 
 ### 水道
 
@@ -182,6 +194,8 @@ export type MonthlyRecord = {
   electricity: number | null;
   gas: number | null;
   internet: number | null;
+  dailyGoods: number | null;
+  subscriptions: number | null;
   water: number | null;
   eneFarm: number | null;
   fixedAssetAnnual: number | null;

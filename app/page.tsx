@@ -291,7 +291,7 @@ export default function Home() {
           月別折半費用計算
         </h1>
         <p className="max-w-3xl text-sm leading-6 text-slate-600">
-          電気・ガス・ネット、水道、エネファーム、固定資産税の月別負担額を計算します。
+          電気・ガス・ネット、日用品、サブスク、水道、エネファーム、固定資産税の月別負担額を計算します。
         </p>
       </header>
 

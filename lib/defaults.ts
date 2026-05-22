@@ -43,6 +43,8 @@ export function createEmptyRecordInput(
     electricity: null,
     gas: null,
     internet: null,
+    dailyGoods: null,
+    subscriptions: null,
     water: null,
     eneFarm: settings.defaultEneFarm || null,
     fixedAssetAnnual: settings.defaultFixedAssetAnnual || null,

@@ -68,12 +68,14 @@ export function MonthlyList({
       ) : (
         <div className="space-y-5">
           <div className="overflow-x-auto rounded-lg border border-slate-200">
-            <table className="min-w-[760px] w-full border-collapse text-sm">
+            <table className="min-w-[960px] w-full border-collapse text-sm">
               <thead className="bg-slate-50 text-left text-xs font-semibold text-slate-500">
                 <tr>
                   <th className="px-3 py-2">月</th>
                   <th className="px-3 py-2 text-right">合計</th>
                   <th className="px-3 py-2 text-right">電気・ガス・ネット</th>
+                  <th className="px-3 py-2 text-right">日用品</th>
+                  <th className="px-3 py-2 text-right">サブスク</th>
                   <th className="px-3 py-2 text-right">水道</th>
                   <th className="px-3 py-2 text-right">エネファーム</th>
                   <th className="px-3 py-2 text-right">固定資産税</th>
@@ -96,6 +98,12 @@ export function MonthlyList({
                       </td>
                       <td className="whitespace-nowrap px-3 py-2 text-right text-slate-700">
                         {formatCurrency(calculation.utilityShareAmount)}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2 text-right text-slate-700">
+                        {formatCurrency(calculation.dailyGoodsShareAmount)}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2 text-right text-slate-700">
+                        {formatCurrency(calculation.subscriptionsShareAmount)}
                       </td>
                       <td className="whitespace-nowrap px-3 py-2 text-right text-slate-700">
                         {formatCurrency(calculation.waterShareAmount)}
@@ -180,6 +188,16 @@ export function MonthlyList({
                       amount={calculation.utilityShareAmount}
                     />
                     <FormulaLine
+                      label="日用品"
+                      formula={`${formatCurrency(record.dailyGoods ?? 0)} / ${utilityDivisor}`}
+                      amount={calculation.dailyGoodsShareAmount}
+                    />
+                    <FormulaLine
+                      label="サブスク"
+                      formula={`${formatCurrency(record.subscriptions ?? 0)} / ${utilityDivisor}`}
+                      amount={calculation.subscriptionsShareAmount}
+                    />
+                    <FormulaLine
                       label="水道"
                       formula={`${formatCurrency(calculation.waterMonthlyBase)} / ${waterDivisor}`}
                       amount={calculation.waterShareAmount}
@@ -196,7 +214,7 @@ export function MonthlyList({
                     />
                     <FormulaLine
                       label="合計"
-                      formula={`${formatCurrency(calculation.utilityShareAmount)} + ${formatCurrency(calculation.waterShareAmount)} + ${formatCurrency(calculation.eneFarmShareAmount)} + ${formatCurrency(calculation.fixedAssetShareAmount)}`}
+                      formula={`${formatCurrency(calculation.utilityShareAmount)} + ${formatCurrency(calculation.dailyGoodsShareAmount)} + ${formatCurrency(calculation.subscriptionsShareAmount)} + ${formatCurrency(calculation.waterShareAmount)} + ${formatCurrency(calculation.eneFarmShareAmount)} + ${formatCurrency(calculation.fixedAssetShareAmount)}`}
                       amount={calculation.total}
                       strong
                     />

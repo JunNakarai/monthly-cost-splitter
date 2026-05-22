@@ -16,6 +16,8 @@ const segmentMeta = [
     label: "電気・ガス・ネット",
     color: "bg-blue-600",
   },
+  { key: "dailyGoodsShareAmount", label: "日用品", color: "bg-emerald-600" },
+  { key: "subscriptionsShareAmount", label: "サブスク", color: "bg-violet-600" },
   { key: "waterShareAmount", label: "水道", color: "bg-teal-600" },
   { key: "eneFarmShareAmount", label: "エネファーム", color: "bg-amber-500" },
   { key: "fixedAssetShareAmount", label: "固定資産税", color: "bg-rose-500" },

@@ -32,6 +32,8 @@ type MonthlyFormProps = {
 const amountFields = [
   { key: "electricity", label: "電気・ガス代" },
   { key: "internet", label: "ネット代" },
+  { key: "dailyGoods", label: "日用品" },
+  { key: "subscriptions", label: "サブスク" },
   { key: "water", label: "水道代" },
   { key: "eneFarm", label: "エネファーム代" },
   { key: "fixedAssetAnnual", label: "固定資産税年額" },
@@ -264,10 +266,12 @@ function buildCalculationText({
     `# ${displayMonth(month)}`,
     "",
     `- 電気・ガス・ネット: (${formatCurrency(input.electricity ?? 0)} + ${formatCurrency(input.internet ?? 0)}) / ${utilityDivisor} = ${formatCurrency(calculation.utilityShareAmount)}`,
+    `- 日用品: ${formatCurrency(input.dailyGoods ?? 0)} / ${utilityDivisor} = ${formatCurrency(calculation.dailyGoodsShareAmount)}`,
+    `- サブスク: ${formatCurrency(input.subscriptions ?? 0)} / ${utilityDivisor} = ${formatCurrency(calculation.subscriptionsShareAmount)}`,
     `- 水道: ${waterFormula} = ${formatCurrency(calculation.waterShareAmount)}`,
     `- エネファーム: ${formatCurrency(calculation.eneFarmMonthlyBase)} / ${eneFarmDivisor} = ${formatCurrency(calculation.eneFarmShareAmount)}`,
     `- 固定資産税: ${formatCurrency(input.fixedAssetAnnual ?? 0)} / 12か月 / ${fixedAssetDivisor} = ${formatCurrency(calculation.fixedAssetShareAmount)}`,
     "",
-    `- 合計: ${formatCurrency(calculation.utilityShareAmount)} + ${formatCurrency(calculation.waterShareAmount)} + ${formatCurrency(calculation.eneFarmShareAmount)} + ${formatCurrency(calculation.fixedAssetShareAmount)} = ${formatCurrency(calculation.total)}`,
+    `- 合計: ${formatCurrency(calculation.utilityShareAmount)} + ${formatCurrency(calculation.dailyGoodsShareAmount)} + ${formatCurrency(calculation.subscriptionsShareAmount)} + ${formatCurrency(calculation.waterShareAmount)} + ${formatCurrency(calculation.eneFarmShareAmount)} + ${formatCurrency(calculation.fixedAssetShareAmount)} = ${formatCurrency(calculation.total)}`,
   ].join("\n");
 }

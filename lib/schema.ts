@@ -34,6 +34,8 @@ export function isMonthlyRecord(value: unknown): value is MonthlyRecord {
     isNullableNumber(record.electricity) &&
     isNullableNumber(record.gas) &&
     isNullableNumber(record.internet) &&
+    isNullableNumber(record.dailyGoods) &&
+    isNullableNumber(record.subscriptions) &&
     isNullableNumber(record.water) &&
     isNullableNumber(record.eneFarm) &&
     isNullableNumber(record.fixedAssetAnnual) &&
@@ -50,7 +52,21 @@ export function isMonthlyRecord(value: unknown): value is MonthlyRecord {
 }
 
 export function normalizeRecords(value: unknown): MonthlyRecord[] {
-  return Array.isArray(value) ? value.filter(isMonthlyRecord) : [];
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value
+    .map((record) => {
+      if (!record || typeof record !== "object") {
+        return record;
+      }
+      return {
+        dailyGoods: null,
+        subscriptions: null,
+        ...record,
+      };
+    })
+    .filter(isMonthlyRecord);
 }
 
 export function normalizeSettings(value: unknown): AppSettings {

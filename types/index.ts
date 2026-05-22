@@ -4,6 +4,8 @@ export type MonthlyRecord = {
   electricity: number | null;
   gas: number | null;
   internet: number | null;
+  dailyGoods: number | null;
+  subscriptions: number | null;
   water: number | null;
   eneFarm: number | null;
   fixedAssetAnnual: number | null;
@@ -32,6 +34,8 @@ export type AppSettings = {
 export type CalculationResult = {
   utilitySubtotal: number;
   utilityShareAmount: number;
+  dailyGoodsShareAmount: number;
+  subscriptionsShareAmount: number;
   waterMonthlyBase: number;
   waterShareAmount: number;
   eneFarmMonthlyBase: number;

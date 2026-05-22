@@ -19,6 +19,8 @@ export function recordToInput(record: MonthlyRecord): RecordInput {
     electricity: electricityGasTotal > 0 ? electricityGasTotal : null,
     gas: null,
     internet: record.internet,
+    dailyGoods: record.dailyGoods,
+    subscriptions: record.subscriptions,
     water: record.water,
     eneFarm: record.eneFarm,
     fixedAssetAnnual: record.fixedAssetAnnual,

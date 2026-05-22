@@ -19,6 +19,8 @@ test("normalizeWaterInput clears water on odd months", () => {
     electricity: null,
     gas: null,
     internet: null,
+    dailyGoods: null,
+    subscriptions: null,
     water: 8000,
     eneFarm: null,
     fixedAssetAnnual: null,
@@ -41,6 +43,8 @@ test("recordToInput combines old electricity and gas fields for editing", () => 
     electricity: 7000,
     gas: 5000,
     internet: 5000,
+    dailyGoods: 4000,
+    subscriptions: 2000,
     water: null,
     eneFarm: 3000,
     fixedAssetAnnual: 120000,
@@ -57,5 +61,7 @@ test("recordToInput combines old electricity and gas fields for editing", () => 
 
   assert.equal(input.electricity, 12000);
   assert.equal(input.gas, null);
+  assert.equal(input.dailyGoods, 4000);
+  assert.equal(input.subscriptions, 2000);
   assert.equal(input.note, "");
 });
