@@ -52,6 +52,20 @@ export function parseAmountInput(value: string): AmountInputParseResult {
   return { kind: "valid", value: parsed };
 }
 
+export function amountInputMatchesValue(
+  text: string,
+  value: number | null,
+): boolean {
+  const parsed = parseAmountInput(text);
+  if (parsed.kind === "empty") {
+    return value === null;
+  }
+  if (parsed.kind === "invalid" || value === null || !Number.isFinite(value)) {
+    return false;
+  }
+  return Math.abs(parsed.value - value) < Number.EPSILON;
+}
+
 export function parseRequiredNumber(value: string): number {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;

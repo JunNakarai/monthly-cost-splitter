@@ -3,6 +3,7 @@ import test from "node:test";
 import jiti from "./helpers/ts.mjs";
 
 const {
+  amountInputMatchesValue,
   parseAmountInput,
 } = jiti("@/lib/format");
 
@@ -35,4 +36,11 @@ test("parseAmountInput treats blank input as empty", () => {
     kind: "empty",
     value: null,
   });
+});
+
+test("amountInputMatchesValue keeps an expression when its value matches", () => {
+  assert.equal(amountInputMatchesValue("150+100", 250), true);
+  assert.equal(amountInputMatchesValue("150+1", 151), true);
+  assert.equal(amountInputMatchesValue("150+", 150), false);
+  assert.equal(amountInputMatchesValue("", null), true);
 });

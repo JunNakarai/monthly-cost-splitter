@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   calculateRecord,
   divisorFromShare,
@@ -10,6 +10,7 @@ import {
   previousMonthValue,
 } from "@/lib/defaults";
 import {
+  amountInputMatchesValue,
   parseAmountInput,
   formatCurrency,
   formatNumberInput,
@@ -60,6 +61,20 @@ function createAmountInputTexts(input: RecordInput): AmountInputTexts {
   ) as AmountInputTexts;
 }
 
+function mergeAmountInputTexts(
+  input: RecordInput,
+  previousTexts: AmountInputTexts,
+): AmountInputTexts {
+  return Object.fromEntries(
+    amountFields.map(({ key }) => [
+      key,
+      amountInputMatchesValue(previousTexts[key], input[key])
+        ? previousTexts[key]
+        : formatNumberInput(input[key]),
+    ]),
+  ) as AmountInputTexts;
+}
+
 function validateInput(
   input: RecordInput,
   amountInputTexts: AmountInputTexts,
@@ -104,11 +119,18 @@ export function MonthlyForm({
   );
   const [errors, setErrors] = useState<string[]>([]);
   const [copyMessage, setCopyMessage] = useState("");
+  const previousMonthRef = useRef(selectedMonth);
 
   useEffect(() => {
     const nextInput = createInputForMonth(selectedMonth, settings, record);
+    const monthChanged = previousMonthRef.current !== selectedMonth;
+    previousMonthRef.current = selectedMonth;
     setInput(nextInput);
-    setAmountInputTexts(createAmountInputTexts(nextInput));
+    setAmountInputTexts((previousTexts) =>
+      monthChanged
+        ? createAmountInputTexts(nextInput)
+        : mergeAmountInputTexts(nextInput, previousTexts),
+    );
     setErrors([]);
   }, [selectedMonth, settings, record]);
 
