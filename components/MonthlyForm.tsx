@@ -10,12 +10,16 @@ import {
   previousMonthValue,
 } from "@/lib/defaults";
 import {
-  amountInputMatchesValue,
   parseAmountInput,
   formatCurrency,
-  formatNumberInput,
   parseNumberInput,
 } from "@/lib/format";
+import {
+  createAmountInputTexts,
+  mergeAmountInputTexts,
+  type AmountFieldKey,
+  type AmountInputTexts,
+} from "@/lib/amountInputTexts";
 import {
   createInputForMonth,
   isWaterInputMonth,
@@ -41,9 +45,6 @@ const amountFields = [
   { key: "fixedAssetAnnual", label: "固定資産税年額" },
 ] as const;
 
-type AmountFieldKey = (typeof amountFields)[number]["key"];
-type AmountInputTexts = Record<AmountFieldKey, string>;
-
 const shareFields = [
   { key: "utilityShare", label: "電気・ガス・ネットの負担割合" },
   { key: "waterShare", label: "水道の負担割合" },
@@ -53,26 +54,6 @@ const shareFields = [
 
 function isSettingsManagedField(key: keyof RecordInput): boolean {
   return key === "eneFarm" || key === "fixedAssetAnnual";
-}
-
-function createAmountInputTexts(input: RecordInput): AmountInputTexts {
-  return Object.fromEntries(
-    amountFields.map(({ key }) => [key, formatNumberInput(input[key])]),
-  ) as AmountInputTexts;
-}
-
-function mergeAmountInputTexts(
-  input: RecordInput,
-  previousTexts: AmountInputTexts,
-): AmountInputTexts {
-  return Object.fromEntries(
-    amountFields.map(({ key }) => [
-      key,
-      amountInputMatchesValue(previousTexts[key], input[key])
-        ? previousTexts[key]
-        : formatNumberInput(input[key]),
-    ]),
-  ) as AmountInputTexts;
 }
 
 function validateInput(
