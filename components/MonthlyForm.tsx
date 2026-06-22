@@ -10,6 +10,7 @@ import {
   previousMonthValue,
 } from "@/lib/defaults";
 import {
+  parseAmountInput,
   formatCurrency,
   formatNumberInput,
   parseNumberInput,
@@ -39,6 +40,9 @@ const amountFields = [
   { key: "fixedAssetAnnual", label: "固定資産税年額" },
 ] as const;
 
+type AmountFieldKey = (typeof amountFields)[number]["key"];
+type AmountInputTexts = Record<AmountFieldKey, string>;
+
 const shareFields = [
   { key: "utilityShare", label: "電気・ガス・ネットの負担割合" },
   { key: "waterShare", label: "水道の負担割合" },
@@ -50,9 +54,22 @@ function isSettingsManagedField(key: keyof RecordInput): boolean {
   return key === "eneFarm" || key === "fixedAssetAnnual";
 }
 
-function validateInput(input: RecordInput): string[] {
+function createAmountInputTexts(input: RecordInput): AmountInputTexts {
+  return Object.fromEntries(
+    amountFields.map(({ key }) => [key, formatNumberInput(input[key])]),
+  ) as AmountInputTexts;
+}
+
+function validateInput(
+  input: RecordInput,
+  amountInputTexts: AmountInputTexts,
+): string[] {
   const errors: string[] = [];
   amountFields.forEach(({ key, label }) => {
+    if (parseAmountInput(amountInputTexts[key]).kind === "invalid") {
+      errors.push(`${label}は数値または計算式で入力してください。`);
+      return;
+    }
     const value = input[key];
     if (value !== null && value < 0) {
       errors.push(`${label}は0以上で入力してください。`);
@@ -82,11 +99,16 @@ export function MonthlyForm({
   const [input, setInput] = useState<RecordInput>(() =>
     createInputForMonth(selectedMonth, settings, record),
   );
+  const [amountInputTexts, setAmountInputTexts] = useState<AmountInputTexts>(
+    () => createAmountInputTexts(input),
+  );
   const [errors, setErrors] = useState<string[]>([]);
   const [copyMessage, setCopyMessage] = useState("");
 
   useEffect(() => {
-    setInput(createInputForMonth(selectedMonth, settings, record));
+    const nextInput = createInputForMonth(selectedMonth, settings, record);
+    setInput(nextInput);
+    setAmountInputTexts(createAmountInputTexts(nextInput));
     setErrors([]);
   }, [selectedMonth, settings, record]);
 
@@ -108,17 +130,40 @@ export function MonthlyForm({
     [selectedMonth, input, waterApplies, calculation],
   );
 
-  function updateField<K extends keyof RecordInput>(
-    key: K,
-    value: RecordInput[K],
+  function commitInput(
+    nextInput: RecordInput,
+    nextAmountInputTexts: AmountInputTexts = amountInputTexts,
   ) {
-    const next = normalizeWaterInput({ ...input, [key]: value });
-    const validationErrors = validateInput(next);
+    const next = normalizeWaterInput(nextInput);
+    const validationErrors = validateInput(next, nextAmountInputTexts);
     setInput(next);
     setErrors(validationErrors);
     if (validationErrors.length === 0) {
       onInputChange(next);
     }
+  }
+
+  function updateField<K extends keyof RecordInput>(
+    key: K,
+    value: RecordInput[K],
+  ) {
+    commitInput({ ...input, [key]: value });
+  }
+
+  function updateAmountField(key: AmountFieldKey, text: string) {
+    const nextAmountInputTexts = { ...amountInputTexts, [key]: text };
+    setAmountInputTexts(nextAmountInputTexts);
+
+    const parsed = parseAmountInput(text);
+    if (parsed.kind === "invalid") {
+      setErrors(validateInput(input, nextAmountInputTexts));
+      return;
+    }
+
+    commitInput(
+      { ...input, [key]: parsed.value },
+      nextAmountInputTexts,
+    );
   }
 
   async function handleCopyText() {
@@ -189,15 +234,14 @@ export function MonthlyForm({
                   {suffix}
                 </span>
                 <input
-                  type="number"
+                  type="text"
                   inputMode="decimal"
-                  min="0"
-                  step="1"
-                  value={formatNumberInput(input[key])}
+                  value={amountInputTexts[key]}
                   disabled={disabled}
                   onChange={(event) =>
-                    updateField(key, parseNumberInput(event.target.value))
+                    updateAmountField(key, event.target.value)
                   }
+                  placeholder="例: 150+100"
                   className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-base outline-none focus:border-slate-700 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
                 />
               </label>
